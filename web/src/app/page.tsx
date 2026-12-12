@@ -17,7 +17,6 @@ import { ConversionSticky } from "@/components/conversion-sticky";
 import { PathSelector } from "@/components/path-selector";
 import { TrustProof } from "@/components/trust-proof";
 import { ProblemNarrative } from "@/components/problem-narrative";
-import { FieldGallery } from "@/components/field-gallery";
 import { AskKareem } from "@/components/ask-kareem";
 
 /**
@@ -26,6 +25,21 @@ import { AskKareem } from "@/components/ask-kareem";
 export const metadata: Metadata = {
   // /91311 declared a canonical but the homepage did not.
   alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Kareem Jamal",
+    title: "Kareem Jamal | Homeownership, Explained",
+    description: "Kitchen-table real estate strategy for Southern California families.",
+    images: [{ url: "/assets/kareem-jamal-headshot-2026-web.jpg", width: 749, height: 1000, alt: "Kareem Jamal" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Kareem Jamal | Homeownership, Explained",
+    description: "Kitchen-table strategy for Southern California families. CA DRE #01998956.",
+    images: ["/assets/kareem-jamal-headshot-2026-web.jpg"],
+  },
 };
 
 export default function HomePage() {
@@ -92,7 +106,6 @@ export default function HomePage() {
         <MethodTimeline />
         <FamilyTable />
         <Belief />
-        <FieldGallery />
         <ComparisonHoldSell />
         <TrustProof />
         <FaqSection />

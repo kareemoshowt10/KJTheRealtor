@@ -1,21 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 
 export function Belief() {
   return (
     <section className="bg-paper py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2 md:px-8">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
-          <Image
-            src="/assets/kareem-with-seniors-kitchen.jpg"
-            alt="Kareem Jamal at a kitchen table with longtime homeowners"
-            fill
-            className="object-cover object-[center_40%] transition duration-700 hover:scale-105"
-            sizes="(max-width:768px) 100vw, 520px"
-            quality={72}
-          />
+        <Reveal className="border-y border-gold/40 py-7 md:py-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep">The kitchen-table approach</p>
+          <p className="mt-5 max-w-sm font-display text-3xl leading-tight text-navy md:text-4xl">
+            Lay out the options. <em className="font-normal">Give the decision time.</em>
+          </p>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-gold-deep">

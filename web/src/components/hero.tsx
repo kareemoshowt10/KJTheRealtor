@@ -1,186 +1,71 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { HvsWidget } from "@/components/hvs-widget";
 
-const ease = [0.22, 1, 0.36, 1] as const;
-
-/**
- * Sprint 1 hero: optimized LCP image (next/image + priority),
- * face above the fold, one primary CTA → #start.
- */
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 36]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0.4]);
-
   return (
-    <section
-      ref={ref}
-      className="relative min-h-[calc(100svh-4rem)] overflow-hidden text-cream"
-    >
-      {/* LCP: real Image, not CSS background — Next optimizes AVIF/WebP + sizes */}
-      <motion.div
-        className="absolute inset-0 will-change-transform"
-        style={reduced ? undefined : { y: bgY, scale: bgScale }}
-      >
-        <Image
-          src="/assets/home-is-personal-poster.jpg"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          quality={72}
-          className="object-cover object-center"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[rgba(5,18,38,0.86)] via-[rgba(5,18,38,0.56)] to-[rgba(5,18,38,0.2)]"
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/15"
-          aria-hidden
-        />
-      </motion.div>
-
-      <motion.div
-        className="relative z-10 mx-auto grid max-w-6xl gap-8 px-5 pb-16 pt-24 md:grid-cols-[1.1fr_0.9fr] md:items-end md:gap-10 md:px-8 md:pb-24 md:pt-28"
-        style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
-      >
-        <div>
-          {/* Face + identity — friendly above the fold */}
-          <motion.div
-            className="mb-6 flex items-center gap-3.5"
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease, delay: 0.05 }}
-          >
-            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-gold/50 shadow-[0_0_0_3px_rgba(201,168,76,0.15)] md:h-16 md:w-16">
+    <>
+      <section aria-labelledby="hero-title" className="bg-navy text-cream">
+        <div className="mx-auto grid max-w-6xl items-center gap-9 px-5 py-9 sm:px-8 sm:py-12 md:grid-cols-[1.16fr_0.84fr] md:gap-12 lg:gap-20 lg:py-16">
+          <div>
+            <div className="mb-6 border-l border-gold/60 pl-4">
+              <p className="font-display text-xl leading-tight sm:text-2xl">Kareem Jamal</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-gold-light">
+                Rodeo Realty · CA DRE #01998956
+              </p>
+              <p className="mt-1 text-xs text-cream/75">Raised in Chatsworth &amp; West Hills</p>
+            </div>
+            <h1 id="hero-title" className="font-display text-[clamp(2.6rem,5.3vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.035em]">
+              A clearer path to <em className="block font-normal text-gold-light">what comes next.</em>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-cream/90 md:text-lg">
+              Buying your first home, selling a longtime one, or exploring what to do next? I&apos;ll help you see the numbers, understand your options, and move forward on your own timeline.
+            </p>
+            <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
+              <ShimmerButton href="#start" className="w-full sm:w-auto sm:min-w-[13rem]">
+                Plan my next move
+              </ShimmerButton>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <a href="tel:+18184027326" className="inline-flex min-h-11 items-center font-semibold text-cream underline-offset-4 hover:underline">
+                  Call (818) 402-7326
+                </a>
+                <a href="#start-here" className="inline-flex min-h-11 items-center font-semibold text-gold-light underline-offset-4 hover:underline">
+                  Explore your path
+                </a>
+              </div>
+            </div>
+          </div>
+          <figure className="relative isolate mx-auto my-0 w-full max-w-[27rem] border border-gold/40 bg-navy-soft p-2 sm:p-3">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#f7f4ef]">
               <Image
                 src="/assets/kareem-jamal-headshot-2026-web.jpg"
                 alt="Kareem Jamal"
                 fill
                 priority
-                sizes="64px"
-                quality={80}
-                className="object-cover object-top"
+                sizes="(max-width: 480px) calc(100vw - 56px), (max-width: 767px) 408px, (max-width: 1100px) 39vw, 408px"
+                className="object-cover object-[50%_25%]"
               />
-            </span>
-            <div>
-              <p className="font-display text-lg leading-tight text-cream md:text-xl">
-                Kareem Jamal
-              </p>
-              <p className="mt-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-gold">
-                Rodeo Realty · CA DRE #01998956
-              </p>
-              <p className="mt-0.5 text-xs text-cream/65">
-                Raised in Chatsworth &amp; West Hills
-              </p>
             </div>
-          </motion.div>
-
-          <motion.h1
-            className="max-w-3xl font-display text-[clamp(2.35rem,5.8vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em]"
-            initial={reduced ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease, delay: 0.12 }}
-          >
-            A clearer path to{" "}
-            <em className="block font-normal text-gold-light">what comes next.</em>
-          </motion.h1>
-
-          <motion.p
-            className="mt-5 max-w-lg text-[1.02rem] leading-relaxed text-cream/88 md:text-[1.08rem]"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease, delay: 0.28 }}
-          >
-            Buying your first home, selling a longtime one, or exploring what
-            to do next? I&apos;ll help you see the numbers, understand your
-            options, and move forward on your own timeline.
-          </motion.p>
-
-          <motion.div
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5"
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease, delay: 0.4 }}
-          >
-            <ShimmerButton href="#start" className="w-full sm:w-auto sm:min-w-[14rem]">
-              Plan my next move
-            </ShimmerButton>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <a
-                href="tel:+18184027326"
-                className="font-semibold text-cream/90 underline-offset-4 hover:text-gold-light hover:underline"
-              >
-                Call (818) 402-7326
-              </a>
-              <span className="hidden text-cream/30 sm:inline" aria-hidden>
-                ·
-              </span>
-              <a
-                href="#start-here"
-                className="font-semibold text-gold-light underline-offset-4 hover:underline"
-              >
-                Explore your path
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.p
-            className="mt-8 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-cream/50"
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.55, duration: 0.4 }}
-          >
-            Clear numbers · Thoughtful guidance · Your timing
-          </motion.p>
+            <figcaption className="flex items-center justify-between gap-2 px-1 pb-1 pt-3 text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-gold-light">
+              <span>West Valley &amp; Simi Valley</span><span aria-hidden="true">01</span>
+            </figcaption>
+          </figure>
         </div>
-
-        {/* Percy HVS — front-and-center on first paint */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease, delay: 0.35 }}
-          className="w-full"
-        >
+      </section>
+      <section aria-label="Homeowner planning tool" className="border-b border-gold/25 bg-[#f2ecdf] px-5 py-7 sm:px-8 md:py-10">
+        <div className="mx-auto grid max-w-6xl items-center gap-5 md:grid-cols-[0.72fr_1.28fr] md:gap-12">
+          <div>
+            <p className="font-display text-2xl leading-tight text-navy md:text-3xl">Already own a home?</p>
+            <p className="mt-1 max-w-xs text-sm leading-relaxed text-slateink">Start with an estimate before you decide whether to stay, rent, or sell.</p>
+          </div>
           <HvsWidget
             compact
+            className="scroll-mt-24 shadow-none"
             heading="What's your home worth?"
-            subheading="Type your address — free Equity Snapshot from Kareem."
+            subheading="Type your address for a free Equity Snapshot from Kareem."
           />
-        </motion.div>
-      </motion.div>
-
-      {!reduced && (
-        <motion.a
-          href="#zips"
-          className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-cream/50"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.9 }}
-          aria-label="Scroll to zip codes"
-        >
-          <span>Scroll</span>
-          <motion.span
-            className="block h-7 w-px bg-gradient-to-b from-gold to-transparent"
-            animate={{ scaleY: [0.5, 1, 0.5], opacity: [0.4, 1, 0.4] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </motion.a>
-      )}
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

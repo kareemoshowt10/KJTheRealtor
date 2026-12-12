@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -11,7 +10,6 @@ const zips = [
     title: "Where I'm from",
     body: "Price history, horse zoning honesty, and what I'd tell a friend buying here today.",
     href: "/91311",
-    img: "/assets/cliffside-sunset.jpg",
   },
   {
     num: "02",
@@ -19,7 +17,6 @@ const zips = [
     title: "Where I chose home",
     body: "The zip I chose for my own family — same honest breakdown, no gloss.",
     href: "https://kareemjamaltherealtor.com/93063",
-    img: "/assets/zip-home-warm-porch.jpg",
   },
   {
     num: "03",
@@ -27,7 +24,6 @@ const zips = [
     title: "Where I learned to build",
     body: "Construction costs, ADU potential, and the real numbers behind a renovation.",
     href: "https://kareemjamaltherealtor.com/91304",
-    img: "/assets/zip-estate-twilight.jpg",
   },
 ];
 
@@ -65,22 +61,9 @@ export function ZipCards() {
               whileTap={{ scale: 0.985 }}
               className="group overflow-hidden rounded-2xl bg-navy text-cream shadow-lg"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={z.img}
-                  alt=""
-                  fill
-                  className="object-cover transition duration-700 ease-out group-hover:scale-110 group-active:scale-105"
-                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 380px"
-                  quality={70}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent opacity-80" />
-                <motion.span
-                  className="absolute left-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-gold/45 bg-navy/70 font-display text-sm text-gold-light backdrop-blur"
-                  whileHover={{ scale: 1.08 }}
-                >
-                  {z.num}
-                </motion.span>
+              <div aria-hidden="true" className="flex items-center justify-between gap-3 border-b border-gold/25 px-6 py-6">
+                <span className="font-display text-4xl font-normal text-gold-light">{z.code.split(" · ")[0]}</span>
+                <span className="text-xs font-semibold tracking-widest text-cream/70">{z.num}</span>
               </div>
               <div className="space-y-2 p-5">
                 <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-gold">

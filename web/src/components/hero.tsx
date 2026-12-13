@@ -4,7 +4,7 @@ import { HvsWidget } from "@/components/hvs-widget";
 export function Hero() {
   return (
     <>
-      <section aria-labelledby="hero-title" className="overflow-hidden bg-navy text-cream">
+      <section aria-labelledby="hero-title" className="overflow-hidden bg-navy text-cream md:bg-[radial-gradient(ellipse_at_76%_42%,rgba(192,160,108,0.14),transparent_38%)]">
         <div className="mx-auto grid max-w-6xl items-center gap-2 px-5 pt-9 sm:px-8 sm:pt-12 md:grid-cols-[1.16fr_0.84fr] md:gap-12 md:py-7 lg:gap-20 lg:py-9">
           <div>
             <div className="mb-6 border-l border-gold/60 pl-4">
@@ -35,7 +35,6 @@ export function Hero() {
             </div>
           </div>
           <figure className="relative isolate mx-auto my-0 w-full max-w-[19rem] sm:max-w-[23rem] md:max-w-[27rem]">
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 bottom-[10%] top-0 -z-10 bg-[radial-gradient(ellipse_at_55%_35%,rgba(192,160,108,0.21),rgba(87,102,140,0.10)_47%,transparent_73%)]" />
             <svg
               role="img"
               aria-labelledby="portrait-title"
@@ -53,7 +52,7 @@ export function Hero() {
                 <mask id="hero-portrait-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="749" height="1000">
                   <path
                     fill="white"
-                    d="M2 1000V855 C4 801 21 748 34 703 C44 662 51 623 65 610 C81 596 96 605 127 598 C150 593 179 585 208 572 C240 549 273 530 295 503 L297 480 C279 453 273 425 268 408 C253 401 249 374 254 353 C251 333 249 319 257 310 C239 282 245 248 255 221 C264 195 269 183 287 164 C293 146 294 137 305 130 C315 111 340 102 368 98 C390 92 425 95 448 107 C469 117 484 128 498 148 C510 166 513 193 518 209 C521 226 528 244 530 261 C534 279 531 295 523 307 C529 315 526 333 524 348 C523 373 512 393 498 402 L491 411 C495 429 493 455 492 474 L478 506 C507 529 523 546 545 574 C568 591 599 602 634 613 C669 620 689 634 717 647 C738 654 746 664 743 688 C740 710 742 723 747 752 V1000 Z"
+                    d="M395 92 L369 94 L361 98 L332 108 L318 120 L310 122 L294 144 L286 164 L273 182 L273 184 L264 200 L260 212 L256 218 L255 224 L251 234 L250 252 L248 262 L248 278 L251 290 L259 306 L255 320 L256 372 L261 388 L265 394 L273 402 L279 426 L287 442 L301 462 L300 498 L298 502 L291 510 L286 520 L276 530 L229 566 L184 580 L157 590 L130 594 L112 598 L80 606 L76 608 L66 618 L61 628 L55 646 L41 674 L35 712 L28 734 L28 738 L21 762 L20 770 L15 784 L15 788 L9 810 L5 834 L5 840 L3 846 L3 998 L745 998 L745 762 L740 754 L737 746 L737 738 L740 726 L740 686 L738 680 L736 676 L730 670 L717 662 L706 658 L680 654 L622 622 L600 612 L546 584 L496 534 L491 526 L477 514 L475 504 L471 500 L472 454 L484 432 L498 424 L498 418 L493 404 L503 400 L510 394 L520 376 L520 372 L522 366 L522 346 L524 334 L524 318 L523 312 L520 308 L519 304 L523 290 L529 280 L529 264 L524 240 L524 232 L519 212 L518 192 L512 178 L510 170 L496 148 L490 142 L488 138 L474 124 L466 118 L464 114 L460 110 L450 104 L439 100 L425 98 L401 92 Z"
                   />
                   <rect width="749" height="1000" fill="url(#hero-portrait-fade)" />
                 </mask>

@@ -29,7 +29,7 @@ const pillars = [
   {
     icon: BadgeCheck,
     title: "Licensed & brokered properly",
-    body: "California DRE #01998956 · Rodeo Realty Fine Estates · Equal Housing Opportunity.",
+    body: "California DRE #01998956 · Rodeo Realty · Equal Housing Opportunity.",
   },
 ];
 
@@ -54,7 +54,7 @@ export function TrustProof() {
           <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-gold/30 shadow-2xl md:mx-0">
             <Image
               src="/assets/kareem-jamal-headshot-2026-web.jpg"
-              alt="Kareem Jamal, Rodeo Realty Fine Estates"
+              alt="Kareem Jamal, Rodeo Realty"
               fill
               className="object-cover object-top"
               sizes="(max-width:768px) 90vw, 380px"

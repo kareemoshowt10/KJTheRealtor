@@ -15,7 +15,7 @@ export function SiteFooter({
             Southern California families.
           </p>
           <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-gold">
-            Rodeo Realty Fine Estates · CA DRE #01998956
+            Rodeo Realty · CA DRE #01998956
           </p>
           <p className="mt-2 text-[0.7rem] text-cream/50">
             Equal Housing Opportunity
@@ -129,7 +129,7 @@ export function SiteFooter({
       </div>
       <div className="mx-auto mt-8 max-w-6xl space-y-2 border-t border-cream/10 px-5 pt-5 text-xs leading-relaxed text-cream/45 md:px-8">
         <p>
-          © {new Date().getFullYear()} Kareem Jamal · Rodeo Realty Fine Estates ·
+          © {new Date().getFullYear()} Kareem Jamal · Rodeo Realty ·
           CA DRE #01998956 · Equal Housing Opportunity
         </p>
         <p>

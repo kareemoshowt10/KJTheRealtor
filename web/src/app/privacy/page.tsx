@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 export const metadata: Metadata = {
   title: "Privacy | Kareem Jamal",
   description:
-    "How Kareem Jamal (Rodeo Realty Fine Estates) handles contact information from website inquiries. Permission-based replies only.",
+    "How Kareem Jamal (Rodeo Realty) handles contact information from website inquiries. Permission-based replies only.",
   robots: { index: true, follow: true },
 };
 
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
               <p className="mt-2">
                 This site is operated by <strong>Kareem Jamal</strong>, a licensed
                 California real estate salesperson with{" "}
-                <strong>Rodeo Realty Fine Estates</strong> (CA DRE #01998956).
+                <strong>Rodeo Realty</strong> (CA DRE #01998956).
                 Contact:{" "}
                 <a className="text-navy underline" href="mailto:kjamal@rodeore.com">
                   kjamal@rodeore.com

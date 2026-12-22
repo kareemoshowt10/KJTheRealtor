@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   title: "DRAFT · Kareem Jamal | Homeownership, Explained",
   description:
-    "Draft prototype homepage. Kitchen-table real estate strategy for Southern California families. Rodeo Realty Fine Estates · CA DRE #01998956.",
+    "Draft prototype homepage. Kitchen-table real estate strategy for Southern California families. Rodeo Realty · CA DRE #01998956.",
 };
 
 const chips = [
@@ -54,7 +54,7 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.15fr_0.85fr] md:px-8 md:py-20">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-light">
-                Kareem Jamal · Rodeo Realty Fine Estates
+                Kareem Jamal · Rodeo Realty
               </p>
               <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.4rem)] font-medium leading-[1.05]">
                 A clearer path to{" "}
@@ -90,7 +90,7 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="mt-5 text-sm text-cream/70">
-                Raised in Chatsworth &amp; West Hills · Rodeo Realty Fine Estates
+                Raised in Chatsworth &amp; West Hills · Rodeo Realty
                 · CA DRE #01998956
               </p>
             </div>

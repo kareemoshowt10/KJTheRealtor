@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Kareem Jamal",
   },
   description:
-    "Kitchen-table real estate strategy for Southern California families. Prop 19, equity, and honest trade-offs — free before you ever hire an agent. Rodeo Realty Fine Estates · CA DRE #01998956.",
+    "Kitchen-table real estate strategy for Southern California families. Prop 19, equity, and honest trade-offs — free before you ever hire an agent. Rodeo Realty · CA DRE #01998956.",
   applicationName: "Kareem Jamal Realtor",
   authors: [{ name: "Kareem Jamal", url: siteUrl }],
   creator: "Kareem Jamal",

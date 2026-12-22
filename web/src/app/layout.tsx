@@ -57,10 +57,7 @@ export const metadata: Metadata = {
     images: ["/assets/home-is-personal-poster.jpg"],
   },
   // Live on production domain — indexable. Set ALLOW_INDEX=false only for staging.
-  robots:
-    process.env.ALLOW_INDEX === "false"
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({

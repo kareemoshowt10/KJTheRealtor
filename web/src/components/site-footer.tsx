@@ -29,6 +29,20 @@ export function SiteFooter({
             <Link href="/listings" className="block py-1 hover:text-gold-light">
               Current listings
             </Link>
+            <a
+              href="https://www.rodeore.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block py-1 hover:text-gold-light"
+            >
+              Search on Rodeo Realty
+            </a>
+            <Link href="/home-value" className="block py-1 hover:text-gold-light">
+              Free home valuation
+            </Link>
+            <Link href="/contact" className="block py-1 hover:text-gold-light">
+              Contact
+            </Link>
             <Link href="/9621jumilla" className="block py-1 hover:text-gold-light">
               9621 Jumilla Ave
             </Link>

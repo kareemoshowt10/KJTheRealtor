@@ -44,6 +44,7 @@ const TOOLS = [
   "/mls-search",
   "/free-reports",
   "/91311/home-value",
+  "/value",
   "/listings",
   "/9621jumilla",
 ];

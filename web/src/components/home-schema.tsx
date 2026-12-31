@@ -53,7 +53,7 @@ export function HomeSchema() {
       },
       memberOf: {
         "@type": "Organization",
-        name: "Rodeo Realty Fine Estates",
+        name: "Rodeo Realty",
         url: "https://www.rodeore.com/",
       },
       hasCredential: {

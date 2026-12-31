@@ -521,7 +521,7 @@ export function LeadForm({
         </div>
 
         <p className="mt-3 text-center text-[0.72rem] leading-relaxed text-slateink/70">
-          CA DRE #01998956 · Rodeo Realty Fine Estates · Equal Housing Opportunity
+          CA DRE #01998956 · Rodeo Realty · Equal Housing Opportunity
           <br />
           Not legal, tax, or lending advice — educational conversation only.
         </p>

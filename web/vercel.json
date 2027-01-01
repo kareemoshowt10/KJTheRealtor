@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/value",
+      "destination": "/value.html"
+    },
+    {
       "source": "/91311/home-value",
       "destination": "/91311-home-value"
     },

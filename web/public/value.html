@@ -510,16 +510,21 @@
           <div class="cta-photo">
             <picture>
               <source
+                type="image/avif"
+                srcset="/assets/value/headshot-480.avif 480w, /assets/value/headshot-720.avif 720w, /assets/value/headshot-960.avif 960w"
+                sizes="(min-width: 800px) 340px, 86vw"
+              />
+              <source
                 type="image/webp"
-                srcset="/assets/value/headshot-240.webp 240w, /assets/value/headshot-360.webp 360w, /assets/value/headshot-480.webp 480w"
-                sizes="340px"
+                srcset="/assets/value/headshot-480.webp 480w, /assets/value/headshot-720.webp 720w, /assets/value/headshot-960.webp 960w"
+                sizes="(min-width: 800px) 340px, 86vw"
               />
               <img
-                src="/assets/value/headshot-360.png"
-                srcset="/assets/value/headshot-240.png 240w, /assets/value/headshot-360.png 360w, /assets/value/headshot-480.png 480w"
-                sizes="340px"
-                width="360"
-                height="481"
+                src="/assets/value/headshot-720.jpg"
+                srcset="/assets/value/headshot-480.jpg 480w, /assets/value/headshot-720.jpg 720w, /assets/value/headshot-960.jpg 960w"
+                sizes="(min-width: 800px) 340px, 86vw"
+                width="720"
+                height="961"
                 alt="Kareem Jamal in a navy suit"
                 decoding="async"
               />
